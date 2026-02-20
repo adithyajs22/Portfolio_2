@@ -103,7 +103,7 @@ function App() {
       <section id="home" className="hero">
         <div className="hero-content" data-aos="fade-up" data-aos-duration="1000">
           <div className="hero-photo">
-            <img src="/ardra-photo.jpeg" alt="Ardra" />
+            <img src="/assets/ardra-photo.jpeg" alt="Ardra" />
           </div>
           <p className="hero-greeting">Hello, I'm</p>
           <h1>{heroData.name}</h1>
@@ -115,7 +115,7 @@ function App() {
 
           <div className="hero-buttons">
             <a href="#contact" className="btn-filled">{heroData.cta}</a>
-            <a href="/Ardra_Resume.pdf" target="_blank" rel="noreferrer" className="btn-outlined">Resume</a>
+            <a href="/assets/Ardra_Resume.pdf" target="_blank" rel="noreferrer" className="btn-outlined">Resume</a>
           </div>
 
           <div className="social-icons">
