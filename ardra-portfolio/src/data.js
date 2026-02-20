@@ -2,7 +2,7 @@ export const heroData = {
     name: "Ardra",
     tagline: "Computer Science Student & Tech Enthusiast",
     description: "Dedicated 4th-year B.Tech Computer Science student passionate about Artificial Intelligence, Machine Learning, and Cybersecurity.",
-    cta: "View Work",
+    cta: "Connect",
 };
 
 export const aboutData = {
@@ -50,12 +50,11 @@ export const projectsData = [
         title: "EchoSavvy",
         subtitle: "E-Commerce Website for the Visually Impaired",
         description: "Developed a centralized platform designed to enhance accessibility and usability for visually impaired users.",
-        tech: ["HTML", "CSS", "Python"],
+        tech: ["React", "PHP", "MySQL"],
     },
 ];
 
 export const contactData = {
     email: "anilardra684@gmail.com",
-    linkedin: "https://linkedin.com/in/ardra",
-    github: "https://github.com/ardra",
+    github: "https://github.com/ardraanil123",
 };

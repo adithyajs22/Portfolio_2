@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import {
@@ -9,7 +9,7 @@ import {
   projectsData,
   contactData
 } from './data';
-import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaDatabase, FaUsers, FaLaptopCode, FaArrowUp, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub, FaEnvelope, FaCode, FaDatabase, FaUsers, FaLaptopCode, FaArrowUp } from 'react-icons/fa';
 
 // Typing animation hook
 function useTypingEffect(texts, typingSpeed = 100, deletingSpeed = 50, pauseTime = 2000) {
@@ -45,6 +45,17 @@ function useTypingEffect(texts, typingSpeed = 100, deletingSpeed = 50, pauseTime
   return displayText;
 }
 
+// Section divider component
+function SectionDivider() {
+  return (
+    <div className="section-divider">
+      <span className="line"></span>
+      <span className="diamond"></span>
+      <span className="line"></span>
+    </div>
+  );
+}
+
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -57,30 +68,24 @@ function App() {
 
   useEffect(() => {
     AOS.init({
-      duration: 800,
+      duration: 700,
       easing: 'ease-out-cubic',
       once: true,
     });
 
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
+    const handleScroll = () => setShowScrollTop(window.scrollY > 400);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // All skills flattened for the marquee
-  const allSkills = skillsData.flatMap(group => group.items);
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const allSkills = skillsData.flatMap(g => g.items);
 
   return (
     <div className="app-container">
-      {/* Background Decor */}
-      <div className="right-glow"></div>
-      <div className="blob-left"></div>
+      {/* Ambient Glow */}
+      <div className="glow-orb glow-orb--gold"></div>
+      <div className="glow-orb glow-orb--purple"></div>
 
       {/* Navbar */}
       <nav className="navbar">
@@ -94,9 +99,9 @@ function App() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section id="home" className="hero">
-        <div className="hero-content" data-aos="fade-up" data-aos-duration="1200">
+        <div className="hero-content" data-aos="fade-up" data-aos-duration="1000">
           <p className="hero-greeting">Hello, I'm</p>
           <h1>{heroData.name}</h1>
           <h2 className="typing-wrapper">
@@ -111,20 +116,18 @@ function App() {
           </div>
 
           <div className="social-icons">
-            <a href={contactData.linkedin} target="_blank" rel="noreferrer" className="social-link"><FaLinkedin /></a>
             <a href={contactData.github} target="_blank" rel="noreferrer" className="social-link"><FaGithub /></a>
             <a href={`mailto:${contactData.email}`} className="social-link"><FaEnvelope /></a>
           </div>
         </div>
 
-        {/* Scroll indicator */}
         <div className="scroll-indicator">
           <div className="scroll-line"></div>
         </div>
       </section>
 
-      {/* Skills Marquee Ticker */}
-      <div className="skills-marquee" data-aos="fade-up">
+      {/* Skills Marquee */}
+      <div className="skills-marquee">
         <div className="marquee-content">
           {[...allSkills, ...allSkills].map((skill, i) => (
             <span key={i}>{skill}</span>
@@ -132,20 +135,22 @@ function App() {
         </div>
       </div>
 
-      {/* About Section */}
+      {/* About */}
       <section id="about" className="section-wrapper">
         <h2 className="section-title" data-aos="fade-up">{aboutData.title}</h2>
-        <div className="about-centered" data-aos="fade-up" data-aos-delay="200">
+        <SectionDivider />
+        <div className="about-centered" data-aos="fade-up" data-aos-delay="100">
           <p>{aboutData.description}</p>
         </div>
       </section>
 
-      {/* Education Section */}
+      {/* Education */}
       <section id="education" className="section-wrapper">
         <h2 className="section-title" data-aos="fade-up">Education</h2>
+        <SectionDivider />
         <div className="timeline">
           {educationData.map((item, index) => (
-            <div className="timeline-item" key={index} data-aos="fade-up" data-aos-delay={index * 150}>
+            <div className="timeline-item" key={index} data-aos="fade-up" data-aos-delay={index * 120}>
               <div className="timeline-dot"></div>
               <div className="timeline-content">
                 <span className="timeline-year">{item.year}</span>
@@ -158,20 +163,21 @@ function App() {
         </div>
       </section>
 
-      {/* Skills / Expertise Section */}
+      {/* Skills */}
       <section id="skills" className="section-wrapper">
-        <h2 className="section-title" data-aos="fade-up">My Skills</h2>
+        <h2 className="section-title" data-aos="fade-up">Skills</h2>
+        <SectionDivider />
         <div className="card-grid">
-          {skillsData.map((skillGroup, index) => (
-            <div className="skill-card" key={index} data-aos="fade-up" data-aos-delay={index * 100}>
+          {skillsData.map((group, index) => (
+            <div className="skill-card" key={index} data-aos="fade-up" data-aos-delay={index * 80}>
               <div className="card-icon">
-                {skillGroup.category.includes("Programming") ? <FaCode /> :
-                  skillGroup.category.includes("Web") ? <FaLaptopCode /> :
-                    skillGroup.category.includes("Database") ? <FaDatabase /> : <FaUsers />}
+                {group.category.includes("Programming") ? <FaCode /> :
+                  group.category.includes("Web") ? <FaLaptopCode /> :
+                    group.category.includes("Database") ? <FaDatabase /> : <FaUsers />}
               </div>
-              <h3 className="card-title">{skillGroup.category}</h3>
+              <h3 className="card-title">{group.category}</h3>
               <div className="skill-tags">
-                {skillGroup.items.map((item, i) => (
+                {group.items.map((item, i) => (
                   <span className="skill-tag" key={i}>{item}</span>
                 ))}
               </div>
@@ -180,12 +186,13 @@ function App() {
         </div>
       </section>
 
-      {/* Projects Section */}
+      {/* Projects */}
       <section id="projects" className="section-wrapper">
         <h2 className="section-title" data-aos="fade-up">Projects</h2>
+        <SectionDivider />
         <div className="projects-grid">
           {projectsData.map((project, index) => (
-            <div className="project-card" key={index} data-aos="fade-up" data-aos-delay={index * 150}>
+            <div className="project-card" key={index} data-aos="fade-up" data-aos-delay={index * 120}>
               <div className="project-header">
                 <FaCode className="project-icon" />
               </div>
@@ -204,18 +211,17 @@ function App() {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* Contact */}
       <section id="contact" className="section-wrapper">
         <h2 className="section-title" data-aos="fade-up">Get In Touch</h2>
-        <div className="contact-container" data-aos="fade-up" data-aos-delay="200">
+        <SectionDivider />
+        <div className="contact-container" data-aos="fade-up" data-aos-delay="100">
           <p className="contact-text">
-            I'm currently open to new opportunities and collaborations.
+            I'm open to new opportunities and collaborations.
             Feel free to reach out if you have a project in mind or just want to say hi!
           </p>
           <a href={`mailto:${contactData.email}`} className="btn-filled">Say Hello</a>
-
-          <div className="social-icons" style={{ justifyContent: 'center', marginTop: '2rem' }}>
-            <a href={contactData.linkedin} target="_blank" rel="noreferrer" className="social-link"><FaLinkedin /></a>
+          <div className="social-icons" style={{ marginTop: '2rem' }}>
             <a href={contactData.github} target="_blank" rel="noreferrer" className="social-link"><FaGithub /></a>
           </div>
         </div>
